@@ -1,0 +1,220 @@
+/* Variáveis de Cor e Estilo */
+:root {
+    --primary: #10b981; /* Verde Esmeralda */
+    --primary-hover: #059669;
+    --bg-dark: #0a0a0a; /* Preto Profundo */
+    --bg-card: #171717; /* Cinza Escuro */
+    --text-main: #ffffff;
+    --text-dim: #a3a3a3;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navegação */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+/* Hero Section (Header) */
+.hero-section {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(16, 185, 129, 0.1), transparent);
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero-section h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.cargo {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Seções */
+.section-padding { padding: 100px 0; }
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    border-left: 4px solid var(--primary);
+    padding-left: 15px;
+}
+
+.bio-text {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    max-width: 800px;
+}
+
+/* Grid de Vídeos */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* Cartão do Projeto (Animação aqui) */
+.cartao-projeto {
+    background: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: var(--transition);
+    border: 1px solid #262626;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.cartao-projeto:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+}
+
+.capa-container {
+    position: relative;
+    aspect-ratio: 9 / 16; /* Formato Celular/Shorts */
+    background: #000;
+    overflow: hidden;
+}
+
+.capa-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.cartao-projeto:hover .capa-container img {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.icone-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--primary);
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.info-projeto { padding: 20px; }
+.info-projeto h3 { margin-bottom: 10px; font-size: 1.1rem; }
+.info-projeto p { color: var(--text-dim); font-size: 0.9rem; }
+
+/* Botão de Contato (Instagram) */
+.btn-contato {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #000;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+    margin-top: 20px;
+}
+
+.btn-contato:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+/* Footer */
+.footer {
+    padding: 80px 20px;
+    text-align: center;
+    background: #050505;
+}
+
+.copyright {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #404040;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade (Mobile First) */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Simplificando no mobile */
+    .hero-section h1 { font-size: 2.8rem; }
+    .section-padding { padding: 60px 0; }
+}
